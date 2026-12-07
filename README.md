@@ -2,6 +2,8 @@
 
 一个可公开访问、可以修改收件人姓名的圣诞祝福网站。
 
+在线访问：<https://jyjy-art.github.io/christmas-card-2026/>
+
 ![网站预览](./preview-main.png)
 
 ## 功能
