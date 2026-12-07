@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="一封会发光的圣诞祝福。每次打开都有圣诞树动画，还可以写下你想祝福的人的名字。"
+    />
+    <meta name="theme-color" content="#071b16" />
+    <meta property="og:title" content="A Merry Little Christmas" />
+    <meta property="og:description" content="写下名字，把这份会发光的圣诞祝福送给特别的人。" />
+    <meta property="og:type" content="website" />
+    <title>Merry Christmas · 圣诞祝福</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body class="intro-active">
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+    <section class="intro" id="intro" aria-label="圣诞树开场动画">
+      <div class="intro-stars" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <button class="skip-intro" id="skip-intro" type="button">
+        跳过动画
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </button>
+
+      <div class="intro-content">
+        <div class="intro-tree-wrap" aria-hidden="true">
+          <div class="intro-moon"></div>
+          <div class="intro-tree">
+            <div class="tree-trunk"></div>
+            <div class="tree-layer tree-layer-1"></div>
+            <div class="tree-layer tree-layer-2"></div>
+            <div class="tree-layer tree-layer-3"></div>
+            <div class="tree-layer tree-layer-4"></div>
+            <div class="tree-star">
+              <svg viewBox="0 0 64 64">
+                <path d="m32 3 7.4 18.7L59 24l-15 13.1L48.7 57 32 46.6 15.3 57 20 37.1 5 24l19.6-2.3z"></path>
+              </svg>
+            </div>
+            <span class="intro-ornament ornament-1"></span>
+            <span class="intro-ornament ornament-2"></span>
+            <span class="intro-ornament ornament-3"></span>
+            <span class="intro-ornament ornament-4"></span>
+            <span class="intro-ornament ornament-5"></span>
+            <span class="intro-ornament ornament-6"></span>
+          </div>
+          <div class="intro-ground"></div>
+        </div>
+
+        <div class="intro-copy">
+          <p><span></span> DECEMBER 25 <span></span></p>
+          <h1>A little magic<br /><em>is on its way.</em></h1>
+          <div class="intro-loading"><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="回到首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32">
+            <path d="M16 2.5 18.8 12l9.7 2.4-8 6.1 1.9 9.8-6.4-5.6-7.8 5.6 3.3-9.7-8.5-6.2 9.8-2.4z"></path>
+          </svg>
+        </span>
+        <span>
+          <strong>A Very Merry</strong>
+          <small>CHRISTMAS · 2026</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="页面导航">
+        <a href="#letter">祝福信</a>
+        <a href="#wishes">愿望</a>
+        <a href="#gift">拆礼物</a>
+      </nav>
+
+      <button class="edit-name-button" type="button" data-open-name aria-label="编辑姓名">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="m4 16-1 5 5-1L19 9l-4-4z"></path>
+          <path d="m13.5 6.5 4 4"></path>
+        </svg>
+        <span>写下名字</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="hero-kicker"><span>25</span> DECEMBER · A LITTLE WINTER WISH</p>
+          <h1>
+            Merry<br />
+            Christmas,
+            <button class="hero-name" type="button" data-open-name aria-label="编辑姓名">
+              <span data-personal-name>朋友</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="m4 16-1 5 5-1L19 9l-4-4z"></path>
+                <path d="m13.5 6.5 4 4"></path>
+              </svg>
+            </button>
+          </h1>
+          <p class="hero-lede">
+            愿这个冬天有柔软的雪、温热的可可，<br class="desktop-break" />
+            还有一个总会被生活温柔接住的你。
+          </p>
+
+          <div class="hero-actions">
+            <a class="primary-button" href="#letter">
+              打开给你的信
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+            <button class="secondary-button" type="button" data-open-name>
+              换一个名字
+            </button>
+          </div>
+
+          <div class="countdown" aria-label="圣诞倒计时">
+            <div><strong id="countdown-days">00</strong><span>天</span></div>
+            <i>:</i>
+            <div><strong id="countdown-hours">00</strong><span>小时</span></div>
+            <i>:</i>
+            <div><strong id="countdown-minutes">00</strong><span>分钟</span></div>
+            <i>:</i>
+            <div><strong id="countdown-seconds">00</strong><span>秒</span></div>
+            <p id="countdown-label">距离圣诞</p>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-label="一张寄给朋友的圣诞卡片">
+          <div class="postcard-shadow"></div>
+          <article class="postcard">
+            <div class="postcard-top">
+              <span>POSTCARD</span>
+              <span>NO. 1225</span>
+            </div>
+            <div class="postcard-scene">
+              <div class="postcard-moon" aria-hidden="true"></div>
+              <div class="postcard-stars" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div class="postcard-tree" aria-hidden="true">
+                <span class="mini-star">★</span>
+                <span class="mini-tree mini-tree-1"></span>
+                <span class="mini-tree mini-tree-2"></span>
+                <span class="mini-tree mini-tree-3"></span>
+                <span class="mini-trunk"></span>
+                <i class="mini-light light-1"></i>
+                <i class="mini-light light-2"></i>
+                <i class="mini-light light-3"></i>
+                <i class="mini-light light-4"></i>
+              </div>
+              <div class="postcard-snow" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="postcard-message">
+              <span>TO</span>
+              <strong data-personal-name>朋友</strong>
+              <p>May your days be merry<br />and bright.</p>
+            </div>
+            <div class="postcard-seal">25</div>
+          </article>
+          <p class="postcard-caption">A tiny postcard for someone lovely.</p>
+        </div>
+
+        <a class="scroll-cue" href="#letter">
+          <span>SCROLL TO OPEN</span>
+          <i></i>
+        </a>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div>
+          <span>PEACE</span><i>✦</i><span>JOY</span><i>✦</i><span>LOVE</span><i>✦</i>
+          <span>HAPPINESS</span><i>✦</i><span>PEACE</span><i>✦</i><span>JOY</span><i>✦</i>
+          <span>LOVE</span><i>✦</i><span>HAPPINESS</span><i>✦</i>
+        </div>
+      </div>
+
+      <section class="letter-section" id="letter">
+        <div class="section-label">
+          <span>01</span>
+          <p>THE LETTER</p>
+        </div>
+        <div class="letter-layout">
+          <div class="letter-intro">
+            <p class="eyebrow">A FEW WORDS FOR YOU</p>
+            <h2><span data-personal-name>朋友</span>，<br />圣诞快乐。</h2>
+            <p class="letter-note">
+              这可能不是最贵重的礼物，但它是认真为你写下的一页冬天。
+            </p>
+            <div class="sprig" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+
+          <article class="letter-card">
+            <div class="letter-card-top">
+              <span>DEC. 25, 2026</span>
+              <span>WITH LOVE</span>
+            </div>
+            <div class="letter-body">
+              <p>亲爱的 <strong data-personal-name>朋友</strong>：</p>
+              <p>
+                这一年也许有过很多忙碌、犹豫和没说出口的疲惫。谢谢你仍然认真生活，也谢谢你走到这里，打开这封信。
+              </p>
+              <p>
+                愿你接下来的日子，想见的人都能见到，想做的事都有回音；愿那些暂时没实现的愿望，只是晚一点到场。
+              </p>
+              <p>
+                如果今晚有雪，就把它当作一句轻轻的祝福。如果没有，也请记得，你本身就是这个冬天很明亮的一部分。
+              </p>
+              <p class="letter-closing">Merry Christmas &amp; Happy New Year.</p>
+              <div class="letter-signature">
+                <span>YOURS,</span>
+                <strong>Santa</strong>
+              </div>
+            </div>
+            <span class="letter-stamp" aria-hidden="true">25<br /><small>DEC</small></span>
+          </article>
+        </div>
+      </section>
+
+      <section class="wishes-section" id="wishes">
+        <div class="section-label section-label-light">
+          <span>02</span>
+          <p>THREE LITTLE WISHES</p>
+        </div>
+        <div class="wish-heading">
+          <p class="eyebrow">PICK A WISH TO KEEP</p>
+          <h2>送你三颗<br /><em>发光的愿望。</em></h2>
+          <p>点一下卡片，把冬天的小幸运收进口袋。</p>
+        </div>
+
+        <div class="wish-grid">
+          <button class="wish-card" type="button" data-wish-card>
+            <span class="wish-number">01</span>
+            <span class="wish-symbol" aria-hidden="true">✦</span>
+            <span class="wish-front">
+              <strong>平安</strong>
+              <small>PEACE</small>
+            </span>
+            <span class="wish-back">
+              愿你每一次出发，都有灯火等你回家。
+            </span>
+          </button>
+          <button class="wish-card" type="button" data-wish-card>
+            <span class="wish-number">02</span>
+            <span class="wish-symbol" aria-hidden="true">❄</span>
+            <span class="wish-front">
+              <strong>喜乐</strong>
+              <small>JOY</small>
+            </span>
+            <span class="wish-back">
+              愿普通的一天，也能被小小的惊喜照亮。
+            </span>
+          </button>
+          <button class="wish-card" type="button" data-wish-card>
+            <span class="wish-number">03</span>
+            <span class="wish-symbol" aria-hidden="true">♥</span>
+            <span class="wish-front">
+              <strong>如愿</strong>
+              <small>DREAMS</small>
+            </span>
+            <span class="wish-back">
+              愿你期待的事情，都在恰好的时候发生。
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section class="gift-section" id="gift">
+        <div class="gift-copy">
+          <p class="eyebrow">ONE LAST SURPRISE</p>
+          <h2>还有一份<br /><em>藏在盒子里的祝福。</em></h2>
+          <p>
+            这里的礼物不会过期。每拆一次，都会收到一句写给你的话。
+          </p>
+          <button class="gift-button" id="open-gift" type="button">
+            拆开礼物
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </button>
+        </div>
+
+        <button class="gift-box" id="gift-box" type="button" aria-label="拆开圣诞礼物">
+          <span class="gift-light" aria-hidden="true"></span>
+          <span class="gift-lid" aria-hidden="true">
+            <i></i>
+          </span>
+          <span class="gift-body" aria-hidden="true">
+            <i class="ribbon-v"></i>
+            <i class="ribbon-h"></i>
+            <span class="gift-label">FOR <b data-personal-name>朋友</b></span>
+          </span>
+          <span class="gift-bow" aria-hidden="true">
+            <i></i><i></i>
+          </span>
+        </button>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <span class="footer-star">✦</span>
+        <p>Made with snow, starlight &amp; a little magic.</p>
+      </div>
+      <button class="footer-name-button" type="button" data-open-name>
+        这个名字写给：<strong data-personal-name>朋友</strong>
+      </button>
+      <p>© 2026 · A VERY MERRY CHRISTMAS</p>
+    </footer>
+
+    <dialog class="name-dialog" id="name-dialog">
+      <form id="name-form">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="关闭">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+        <p class="eyebrow">MAKE IT PERSONAL</p>
+        <h2>这份祝福，<br />要写给谁？</h2>
+        <label for="name-input">输入名字或昵称</label>
+        <input id="name-input" name="name" type="text" maxlength="20" autocomplete="off" placeholder="例如：小满 / Mom / 阿杰" />
+        <p class="input-hint">最多 20 个字符。名字只会保存在你的浏览器中。</p>
+        <button class="save-name-button" type="submit">保存这个名字</button>
+      </form>
+    </dialog>
+
+    <dialog class="gift-dialog" id="gift-dialog">
+      <div class="gift-dialog-glow" aria-hidden="true"></div>
+      <button class="dialog-close gift-dialog-close" type="button" data-close-gift aria-label="关闭">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+      </button>
+      <span class="gift-dialog-star" aria-hidden="true">✦</span>
+      <p class="eyebrow">A WISH JUST FOR YOU</p>
+      <h2 id="gift-title">亲爱的朋友，</h2>
+      <p class="gift-message" id="gift-message"></p>
+      <p class="gift-signoff">MERRY CHRISTMAS</p>
+      <button class="another-gift-button" id="another-gift" type="button">再拆一份</button>
+    </dialog>
+
+    <div class="name-toast" id="name-toast" role="status" aria-live="polite">
+      名字已更新
+    </div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
